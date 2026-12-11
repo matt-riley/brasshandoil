@@ -13,7 +13,7 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}:${{ github.ref }}:root-tests
       cancel-in-progress: true
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@4619c6135c37e9dd04e0e000466f4ae037c6d6e8 # v4
     with:
       install: true
       working-directory: .
@@ -27,7 +27,7 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}:${{ github.ref }}:web-build
       cancel-in-progress: true
-    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@e8a2503259d33b925cad2bc018e052a2579f441d # v4
+    uses: matt-riley/matt-riley-ci/.github/workflows/ci.yml@4619c6135c37e9dd04e0e000466f4ae037c6d6e8 # v4
     with:
       install: true
       working-directory: clients/web
