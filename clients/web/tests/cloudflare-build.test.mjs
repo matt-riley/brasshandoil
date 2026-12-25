@@ -8,7 +8,7 @@ import { createServer } from "node:net"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const projectRoot = resolve(__dirname, "..")
-const workerBundlePath = resolve(projectRoot, "dist/server")
+const workerBundlePath = resolve(projectRoot, ".cloudflare/output/v1/workers/default/bundle")
 
 function getMjsFiles(directory) {
   const entries = readdirSync(directory, { withFileTypes: true })
@@ -49,7 +49,7 @@ test("cloudflare worker bundle avoids runtime sharp usage", async (t) => {
     }
   }
 
-  rmSync(resolve(projectRoot, "dist"), { force: true, recursive: true })
+  rmSync(resolve(projectRoot, ".cloudflare/output"), { force: true, recursive: true })
 
   execFileSync("pnpm", ["build"], {
     cwd: projectRoot,
